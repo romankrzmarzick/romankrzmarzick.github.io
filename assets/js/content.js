@@ -122,21 +122,6 @@ const SITE = {
       video: "assets/media/EngineVideo.mp4",
     },
     {
-      title: "RPS Shoot",
-      year: "2026",
-      status: "Complete",
-      blurb:
-        "Rock–Paper–Scissors–Lizard–Spock as a card duel against four AI opponents. The toughest one reads your patterns with a Markov chain and gets better the longer you play.",
-      tags: ["Game Dev", "Python", "AI"],
-      tech: ["Python", "pygame"],
-      featured: true,
-      image: "assets/media/rps-shoot-2.png",
-      video: "assets/media/rps-shoot-2.mp4",
-      links: {
-        repo: "https://github.com/romankrzmarzick/RPSSHOOT",
-      },
-    },
-    {
       title: "2D Platformer Game",
       year: "2026",
       status: "Complete",

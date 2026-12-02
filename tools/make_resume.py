@@ -4,99 +4,182 @@
     python tools/make_resume.py
 
 Writes assets/Roman-Krzmarzick-Resume.pdf, which resume.html embeds.
-Edit the text below, re-run, commit, push.
+Edit the text in RESUME below, re-run, commit, push.
+
+Plain black-and-white layout on purpose: centered name, a rule under each
+section heading, bold job/project titles with the date on the right. A
+recruiter should be able to scan it in a few seconds and it survives being
+printed or run through an applicant tracking system.
 """
 import os
+
+from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
-from reportlab.lib.colors import HexColor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "Roman-Krzmarzick-Resume.pdf")
 
+# ---------------------------------------------------------------- the content
+
+NAME = "Roman Krzmarzick"
+CONTACT = [
+    "Bettendorf, Iowa  |  (563) 370-1673  |  romankrzmarzick@gmail.com",
+    "github.com/romankrzmarzick  |  linkedin.com/in/roman-krzmarzick-969500424",
+]
+
+# Each section is (heading, [entries]); each entry is
+# (title, date, subtitle, [bullets]). Use None for a field you don't need.
+RESUME = [
+    ("Education", [
+        ("St. Ambrose University", "Expected May 2030",
+         "B.S. Mechanical Engineering  |  Davenport, Iowa",
+         []),
+        ("Pleasant Valley High School", "Graduated 2025",
+         "Bettendorf, Iowa",
+         ["3.6 GPA."]),
+    ]),
+    ("Projects", [
+        ("4-Cylinder Engine", "SolidWorks", None,
+         ["Modeled the pistons, piston rings, piston pins, connecting rods, rod caps, and "
+          "crankshaft of a 4-cylinder engine.",
+          "Built the parts into a working assembly, then produced an exploded view, a motion "
+          "video, and detailed drawings."]),
+        ("2D Platformer Game", "Python", None,
+         ["Built a platformer where the player can run, jump, crouch, dash, wall climb, and "
+          "wall jump.",
+          "Added timers that make the controls feel responsive, and scaled the art up 5x for a "
+          "pixel art look."]),
+        ("Tic-tac-toe", "Python", None,
+         ["Built a two-difficulty computer opponent: one plays at random, the other wins when it "
+          "can, blocks when it has to, then takes the center and corners.",
+          "Wrote the menu, the hover highlighting, and the results screen from scratch."]),
+    ]),
+    ("Work Experience", [
+        ("Soccer Referee", "2023 - 2025, 2026 - Present",
+         "US Soccer (USSF)  |  Quad Cities, IA",
+         ["Refereed youth soccer games with a crew for 3 seasons. Enforced the rules and handled "
+          "disputes with coaches and parents.",
+          "Took a break for a year abroad and started again when I came home."]),
+    ]),
+    ("Activities", [
+        ("Men's Soccer", "Fall 2026 - Present",
+         "St. Ambrose University",
+         ["Train and compete with the team while taking a full engineering course load."]),
+    ]),
+]
+
+SKILLS = [
+    ("CAD", "SolidWorks"),
+    ("Programming", "Python"),
+    ("Tools", "Git & GitHub"),
+]
+
+# ----------------------------------------------------------------- the layout
+
 W, H = letter
-M = 66
-INK = HexColor("#231b12"); MUT = HexColor("#64553f"); GOLD = HexColor("#b06a12"); LINE = HexColor("#d8c9ae")
+M = 56                      # page margin
+INK = HexColor("#111111")   # body text
+SOFT = HexColor("#444444")  # dates and subtitles
+RULE = HexColor("#999999")  # the hairline under each heading
+
+BODY, LEAD = 10.5, 14.4     # bullet text size and line spacing
+INDENT = 13                 # how far bullet text sits from the margin
 
 c = canvas.Canvas(OUT, pagesize=letter)
-c.setTitle("Roman Krzmarzick - Resume"); c.setAuthor("Roman Krzmarzick")
-y = H - 70
+c.setTitle("Roman Krzmarzick - Resume")
+c.setAuthor("Roman Krzmarzick")
+c.setSubject("Resume")
+y = H - 52
 
-c.setFillColor(INK); c.setFont("Helvetica-Bold", 25); c.drawString(M, y, "Roman Krzmarzick"); y -= 20
-c.setFont("Helvetica", 9); c.setFillColor(MUT)
-c.drawString(M, y, "Bettendorf, Iowa   ·   (563) 370-1673   ·   romankrzmarzick@gmail.com"); y -= 13
-c.drawString(M, y, "github.com/romankrzmarzick   ·   linkedin.com/in/roman-krzmarzick-969500424"); y -= 14
-c.setStrokeColor(GOLD); c.setLineWidth(1.4); c.line(M, y, W - M, y); y -= 22
 
-def section(title):
-    global y
-    c.setFillColor(GOLD); c.setFont("Helvetica-Bold", 9.5); c.drawString(M, y, title.upper())
-    c.setStrokeColor(LINE); c.setLineWidth(0.7)
-    tw = c.stringWidth(title.upper(), "Helvetica-Bold", 9.5)
-    c.line(M + tw + 8, y + 2.5, W - M, y + 2.5); y -= 17
-
-def wrap(text, font, size, max_width):
-    words, lines, cur = text.split(" "), [], ""
-    for w in words:
-        trial = (cur + " " + w).strip()
-        if c.stringWidth(trial, font, size) <= max_width or not cur: cur = trial
-        else: lines.append(cur); cur = w
-    if cur: lines.append(cur)
+def wrap(text, font, size, width):
+    """Split text into lines that fit inside `width`."""
+    lines, cur = [], ""
+    for word in text.split(" "):
+        trial = (cur + " " + word).strip()
+        if c.stringWidth(trial, font, size) <= width or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = word
+    if cur:
+        lines.append(cur)
     return lines
 
-def entry(left, right, sub=None, bullets=(), gap=13):
+
+def header():
     global y
-    c.setFillColor(INK); c.setFont("Helvetica-Bold", 10.5); c.drawString(M, y, left)
-    if right:
-        c.setFont("Helvetica", 9); c.setFillColor(MUT); c.drawRightString(W - M, y, right)
-    y -= 13
-    if sub:
-        c.setFont("Helvetica-Oblique", 9.5); c.setFillColor(MUT); c.drawString(M, y, sub); y -= 13
-    c.setFont("Helvetica", 9.5)
-    for b in bullets:
-        for i, line in enumerate(wrap(b, "Helvetica", 9.5, (W - M) - (M + 12))):
-            if i == 0: c.setFillColor(MUT); c.drawString(M + 2, y, "–")
-            c.setFillColor(INK); c.drawString(M + 12, y, line); y -= 12.5
+    c.setFillColor(INK)
+    c.setFont("Helvetica-Bold", 22)
+    c.drawCentredString(W / 2, y, NAME)
+    y -= 18
+    c.setFont("Helvetica", 10)
+    c.setFillColor(SOFT)
+    for line in CONTACT:
+        c.drawCentredString(W / 2, y, line)
+        y -= 12.5
+    y -= 4
+    c.setStrokeColor(INK)
+    c.setLineWidth(1)
+    c.line(M, y, W - M, y)
+    y -= 19
+
+
+def heading(title):
+    global y
+    c.setFillColor(INK)
+    c.setFont("Helvetica-Bold", 11)
+    c.drawString(M, y, title.upper())
+    y -= 4.5
+    c.setStrokeColor(RULE)
+    c.setLineWidth(0.6)
+    c.line(M, y, W - M, y)
+    y -= 14.5
+
+
+def entry(title, date, subtitle, bullets, gap=11):
+    global y
+    c.setFillColor(INK)
+    c.setFont("Helvetica-Bold", 11)
+    c.drawString(M, y, title)
+    if date:
+        c.setFont("Helvetica", 10)
+        c.setFillColor(SOFT)
+        c.drawRightString(W - M, y, date)
+    y -= 13.5
+    if subtitle:
+        c.setFont("Helvetica-Oblique", 10)
+        c.setFillColor(SOFT)
+        c.drawString(M, y, subtitle)
+        y -= 13.5
+    for bullet in bullets:
+        for i, line in enumerate(wrap(bullet, "Helvetica", BODY, W - M - (M + INDENT))):
+            c.setFont("Helvetica", BODY)
+            c.setFillColor(INK)
+            if i == 0:
+                c.drawString(M + 3, y, "•")
+            c.drawString(M + INDENT, y, line)
+            y -= LEAD
     y -= gap
 
-section("Education")
-entry("St. Ambrose University", "Expected 2030", "B.S. Mechanical Engineering  ·  Davenport, Iowa",
-      ["Freshman, Fall 2026 – present."])
-entry("Pleasant Valley High School", "Graduated 2025", "Bettendorf, Iowa", ["3.6 GPA."], gap=16)
 
-section("Work Experience")
-entry("Soccer Referee", "2023 – 2025, 2026 – Present", "US Soccer (USSF)  ·  Quad Cities, IA",
-      ["Refereed youth soccer games with a crew for 3 seasons. Enforced the rules and handled disputes "
-       "with coaches and parents.",
-       "Took a break for a year abroad and started again when I came home."],
-      gap=16)
+header()
+for name, entries in RESUME:
+    heading(name)
+    for i, (title, date, subtitle, bullets) in enumerate(entries):
+        entry(title, date, subtitle, bullets, gap=11 if i < len(entries) - 1 else 15)
 
-section("Projects  ·  github.com/romankrzmarzick")
-entry("4-Cylinder Engine", "SolidWorks", None,
-      ["Modeled the pistons, piston rings, piston pins, connecting rods, rod caps, and crankshaft of a "
-       "4-cylinder engine.",
-       "Put the parts together in a working assembly, then made an exploded view, a motion video, and "
-       "detailed drawings."])
-entry("RPS Shoot", "Python", None,
-      ["Built a Rock Paper Scissors Lizard Spock card game with 4 computer opponents. The hardest one "
-       "uses a Markov chain to predict the player's next move.",
-       "Drew every card and icon with code, using no image files."])
-entry("2D Platformer Game", "Python", None,
-      ["Built a platformer where the player can run, jump, crouch, dash, wall climb, and wall jump.",
-       "Added timers that make the controls feel responsive, and scaled the game up 5x for a pixel art look."],
-      gap=16)
-
-section("Extracurriculars")
-entry("Men's Soccer", "Fall 2026 – Present", "St. Ambrose University",
-      ["Train and compete with the team while taking a full engineering course load."],
-      gap=16)
-
-section("Skills")
-skills = [("CAD:", "SolidWorks"), ("Programming:", "Python"), ("Tools:", "Git & GitHub")]
-col = max(c.stringWidth(l, "Helvetica-Bold", 9.5) for l, _ in skills) + 10
-for label, val in skills:
-    c.setFont("Helvetica-Bold", 9.5); c.setFillColor(INK); c.drawString(M, y, label)
-    c.setFont("Helvetica", 9.5); c.drawString(M + col, y, val); y -= 14
+heading("Skills")
+col = max(c.stringWidth(label + ":", "Helvetica-Bold", BODY) for label, _ in SKILLS) + 8
+for label, value in SKILLS:
+    c.setFont("Helvetica-Bold", BODY)
+    c.setFillColor(INK)
+    c.drawString(M, y, label + ":")
+    c.setFont("Helvetica", BODY)
+    c.drawString(M + col, y, value)
+    y -= LEAD
 
 c.save()
-print("wrote resume, bottom y =", y)
+print("wrote", OUT)
+print("bottom of the text sits at y =", round(y, 1), "(below 0 means it spilled to page 2)")
