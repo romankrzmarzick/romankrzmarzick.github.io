@@ -50,10 +50,6 @@ RESUME = [
           "wall jump.",
           "Added timers that make the controls feel responsive, and scaled the art up 5x for a "
           "pixel art look."]),
-        ("Tic-tac-toe", "Python", None,
-         ["Built a two-difficulty computer opponent: one plays at random, the other wins when it "
-          "can, blocks when it has to, then takes the center and corners.",
-          "Wrote the menu, the hover highlighting, and the results screen from scratch."]),
     ]),
     ("Work Experience", [
         ("Soccer Referee", "2023 - 2025, 2026 - Present",

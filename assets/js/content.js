@@ -136,21 +136,6 @@ const SITE = {
         repo: "https://github.com/romankrzmarzick/CelesteClone",
       },
     },
-    {
-      title: "Tic-tac-toe",
-      year: "2026",
-      status: "Complete",
-      blurb:
-        "Tic-tac-toe against the computer with two difficulties: Easy plays random squares, Smart wins when it can, blocks when it has to, then takes the center and corners. Start menu, hover highlighting, and a clean UI make it feel polished.",
-      tags: ["Game Dev", "Python", "AI"],
-      tech: ["Python", "pygame"],
-      featured: true,
-      image: "assets/media/tic-tac-toe.png",
-      video: "assets/media/tic-tac-toe.mp4",
-      links: {
-        repo: "https://github.com/romankrzmarzick/Tic-tac-toe",
-      },
-    },
   ],
 
   /* ---------- Experience ---------- */
