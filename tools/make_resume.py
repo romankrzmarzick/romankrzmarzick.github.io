@@ -26,47 +26,65 @@ NAME = "Roman Krzmarzick"
 CONTACT = [
     "Bettendorf, Iowa  |  (563) 370-1673  |  romankrzmarzick@gmail.com",
     "github.com/romankrzmarzick  |  linkedin.com/in/roman-krzmarzick-969500424",
+    "United States Citizen",
 ]
 
 # Each section is (heading, [entries]); each entry is
 # (title, date, subtitle, [bullets]). Use None for a field you don't need.
+#
+# Written for federal (USAJOBS) applications: every job carries the employer,
+# the month and year it started and ended, and the hours worked per week.
+# Acronyms are spelled out the first time. Keep it that way.
 RESUME = [
     ("Education", [
-        ("St. Ambrose University", "Expected May 2030",
-         "B.S. Mechanical Engineering  |  Davenport, Iowa",
+        ("St. Ambrose University", "August 2026 – Expected May 2030",
+         "Bachelor of Science, Mechanical Engineering  |  Davenport, Iowa",
          []),
-        ("Pleasant Valley High School", "Graduated 2025",
-         "Bettendorf, Iowa",
-         ["3.6 GPA."]),
+        ("Pleasant Valley High School", "Graduated May 2025",
+         "Bettendorf, Iowa  |  Grade point average: 3.6 / 4.0",
+         []),
     ]),
-    ("Projects", [
-        ("4-Cylinder Engine", "SolidWorks", None,
+    ("Engineering Projects", [
+        ("Four-Cylinder Engine Assembly", "September – October 2026",
+         "SolidWorks computer-aided design",
          ["Modeled the pistons, piston rings, piston pins, connecting rods, rod caps, and "
-          "crankshaft of a 4-cylinder engine.",
-          "Built the parts into a working assembly, then produced an exploded view, a motion "
-          "video, and detailed drawings."]),
-        ("2D Platformer Game", "Python", None,
-         ["Built a platformer where the player can run, jump, crouch, dash, wall climb, and "
-          "wall jump.",
-          "Added timers that make the controls feel responsive, and scaled the art up 5x for a "
-          "pixel art look."]),
+          "crankshaft.",
+          "Assembled the parts and set the mates so the crankshaft drives the pistons, then "
+          "checked for interference.",
+          "Produced dimensioned drawings with section views, an exploded view, and a motion "
+          "animation of the engine running."]),
+        ("Two-Dimensional Game Program", "April – June 2026",
+         "Python",
+         ["Taught myself Python by writing a working program from scratch, over 1,000 lines of "
+          "code.",
+          "Split the code into separate files by job — input, physics, collision, and "
+          "drawing — so each part could be tested on its own.",
+          "Found and fixed timing and collision errors by testing repeatedly and tracing each "
+          "one back through the code."]),
     ]),
     ("Work Experience", [
-        ("Soccer Referee", "2023 - 2025, 2026 - Present",
-         "US Soccer (USSF)  |  Quad Cities, IA",
-         ["Refereed youth soccer games with a crew for 3 seasons. Enforced the rules and handled "
-          "disputes with coaches and parents.",
-          "Took a break for a year abroad and started again when I came home."]),
+        ("Assistant Referee (Linesman)",
+         "August 2023 – May 2025, September 2026 – Present",
+         "United States Soccer Federation (US Soccer)  |  Quad Cities, Iowa  |  "
+         "3–4 hours per week, seasonal",
+         ["Run the line at youth matches as part of the officiating crew, calling offside and "
+          "out of play.",
+          "Apply the rule book in real time and explain calls to coaches and spectators without "
+          "letting disputes escalate."]),
     ]),
-    ("Activities", [
-        ("Men's Soccer", "Fall 2026 - Present",
-         "St. Ambrose University",
-         ["Train and compete with the team while taking a full engineering course load."]),
+    ("Additional Experience", [
+        ("Lived Abroad", "July 2025 – May 2026",
+         "Prague, Czech Republic",
+         ["Lived on my own for a year between high school and college. Played club soccer for "
+          "Admira Praha and attended Czech language school during the week."]),
+        ("Men's Soccer", "August 2026 – Present",
+         "St. Ambrose University  |  Davenport, Iowa",
+         ["Play varsity soccer while carrying a full engineering course load."]),
     ]),
 ]
 
 SKILLS = [
-    ("CAD", "SolidWorks"),
+    ("Computer-aided design", "SolidWorks"),
     ("Programming", "Python"),
 ]
 
@@ -78,7 +96,7 @@ INK = HexColor("#111111")   # body text
 SOFT = HexColor("#444444")  # dates and subtitles
 RULE = HexColor("#999999")  # the hairline under each heading
 
-BODY, LEAD = 10.5, 14.4     # bullet text size and line spacing
+BODY, LEAD = 10.2, 13.7     # bullet text size and line spacing
 INDENT = 13                 # how far bullet text sits from the margin
 
 c = canvas.Canvas(OUT, pagesize=letter)
@@ -130,10 +148,10 @@ def heading(title):
     c.setStrokeColor(RULE)
     c.setLineWidth(0.6)
     c.line(M, y, W - M, y)
-    y -= 14.5
+    y -= 13.5
 
 
-def entry(title, date, subtitle, bullets, gap=11):
+def entry(title, date, subtitle, bullets, gap=9.5):
     global y
     c.setFillColor(INK)
     c.setFont("Helvetica-Bold", 11)
@@ -142,12 +160,12 @@ def entry(title, date, subtitle, bullets, gap=11):
         c.setFont("Helvetica", 10)
         c.setFillColor(SOFT)
         c.drawRightString(W - M, y, date)
-    y -= 13.5
+    y -= 13
     if subtitle:
         c.setFont("Helvetica-Oblique", 10)
         c.setFillColor(SOFT)
         c.drawString(M, y, subtitle)
-        y -= 13.5
+        y -= 13
     for bullet in bullets:
         for i, line in enumerate(wrap(bullet, "Helvetica", BODY, W - M - (M + INDENT))):
             c.setFont("Helvetica", BODY)
@@ -163,7 +181,7 @@ header()
 for name, entries in RESUME:
     heading(name)
     for i, (title, date, subtitle, bullets) in enumerate(entries):
-        entry(title, date, subtitle, bullets, gap=11 if i < len(entries) - 1 else 15)
+        entry(title, date, subtitle, bullets, gap=9.5 if i < len(entries) - 1 else 13)
 
 heading("Skills")
 col = max(c.stringWidth(label + ":", "Helvetica-Bold", BODY) for label, _ in SKILLS) + 8
