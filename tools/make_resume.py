@@ -26,7 +26,6 @@ NAME = "Roman Krzmarzick"
 CONTACT = [
     "Bettendorf, Iowa  |  (563) 370-1673  |  romankrzmarzick@gmail.com",
     "github.com/romankrzmarzick  |  linkedin.com/in/roman-krzmarzick-969500424",
-    "United States Citizen",
 ]
 
 # Each section is (heading, [entries]); each entry is
@@ -39,10 +38,10 @@ RESUME = [
     ("Education", [
         ("St. Ambrose University", "August 2026 – Expected May 2030",
          "Bachelor of Science, Mechanical Engineering  |  Davenport, Iowa  |  "
-         "Grade point average: 3.77 / 4.0",
+         "GPA: 3.77 / 4.0",
          []),
         ("Pleasant Valley High School", "Graduated May 2025",
-         "Bettendorf, Iowa  |  Grade point average: 3.6 / 4.0",
+         "Bettendorf, Iowa  |  GPA: 3.6 / 4.0",
          []),
     ]),
     ("Engineering Projects", [
