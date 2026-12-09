@@ -38,7 +38,8 @@ CONTACT = [
 RESUME = [
     ("Education", [
         ("St. Ambrose University", "August 2026 – Expected May 2030",
-         "Bachelor of Science, Mechanical Engineering  |  Davenport, Iowa",
+         "Bachelor of Science, Mechanical Engineering  |  Davenport, Iowa  |  "
+         "Grade point average: 3.77 / 4.0",
          []),
         ("Pleasant Valley High School", "Graduated May 2025",
          "Bettendorf, Iowa  |  Grade point average: 3.6 / 4.0",
