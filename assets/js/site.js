@@ -519,7 +519,11 @@
         (h.headlineBottom ? '<br><span class="grad-text">' + esc(h.headlineBottom) + "</span>" : "");
     }
     const intro = $("#hero-intro");
-    if (intro && h.intro) intro.innerHTML = inline(h.intro);
+    if (intro) {
+      // Leave home.intro empty in content.js and the paragraph disappears.
+      if (h.intro) intro.innerHTML = inline(h.intro);
+      intro.hidden = !h.intro;
+    }
 
     const facts = $("#quick-facts");
     if (facts) {
