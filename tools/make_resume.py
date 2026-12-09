@@ -38,7 +38,7 @@ RESUME = [
     ("Education", [
         ("St. Ambrose University", "August 2026 – Expected May 2030",
          "Bachelor of Science, Mechanical Engineering  |  Davenport, Iowa  |  "
-         "GPA: 3.77 / 4.0",
+         "GPA: 3.59 / 4.0",
          []),
         ("Pleasant Valley High School", "Graduated May 2025",
          "Bettendorf, Iowa  |  GPA: 3.6 / 4.0",
