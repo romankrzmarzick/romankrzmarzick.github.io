@@ -20,7 +20,7 @@ const SITE = {
 
   // Short blurb for search results / link previews (keep near 155 characters).
   metaDescription:
-    "Roman Krzmarzick — mechanical engineering major at St. Ambrose University, from Bettendorf, Iowa. Seeking a summer 2027 internship. Python projects, soccer, and a year lived abroad.",
+    "Roman Krzmarzick, mechanical engineering major at St. Ambrose University, from Bettendorf, Iowa. Seeking a summer 2027 internship. Python projects, soccer, and a year lived abroad.",
 
   availability: "Open to summer 2027 internships",
 
@@ -69,7 +69,7 @@ const SITE = {
         current: true,
       },
       {
-        date: "2025 — 2026",
+        date: "2025 - 2026",
         title: "Year in the Czech Republic",
         org: "Gap year",
         body:
@@ -110,7 +110,7 @@ const SITE = {
      Any link you omit simply doesn't render.                                 */
   projects: [
     {
-      title: "Engine Exploded View",
+      title: "Engine",
       year: "2026",
       status: "Complete",
       blurb:
@@ -126,7 +126,7 @@ const SITE = {
       year: "2026",
       status: "Complete",
       blurb:
-        "A platformer with six movement mechanics — run, jump, crouch, dash, wall climb, wall jump — and a timer system that makes the controls feel responsive. Renders at 320×180 and scales cleanly without losing readability.",
+        "A 2D platformer I built in Python to teach myself the language. The player can run, jump, dash, and climb walls.",
       tags: ["Game Dev", "Python"],
       tech: ["Python", "pygame"],
       featured: true,
@@ -142,18 +142,18 @@ const SITE = {
   experience: [
     {
       kind: "Work",
-      date: "2023 — 2025, 2026 — Present",
+      date: "2023 - 2025, 2026 - Present",
       title: "Soccer Referee",
       org: "US Soccer (USSF) · Quad Cities, IA",
       current: true,
       bullets: [
-        "Officiate youth matches with a referee crew — reading the game, making calls in real time, and staying level with coaches and parents when calls get contested.",
+        "Officiate youth matches as part of a referee crew. I read the game, make calls in real time, and stay level with coaches and parents when calls get contested.",
         "Paused during my year in the Czech Republic and picked it back up when I came home.",
       ],
     },
     {
       kind: "Athletics",
-      date: "Fall 2026 — Present",
+      date: "Fall 2026 - Present",
       title: "Men's Soccer",
       org: "St. Ambrose University",
       current: true,
@@ -174,10 +174,10 @@ const SITE = {
         school: "St. Ambrose University",
         degree: "B.S. Mechanical Engineering",
         where: "Davenport, Iowa",
-        date: "2026 — 2030 (expected)",
+        date: "2026 - 2030 (expected)",
         bullets: [
           // Add GPA, scholarships, or honors once you have them.
-          "Freshman, Fall 2026 — present.",
+          "Freshman, Fall 2026 - present.",
         ],
       },
       {

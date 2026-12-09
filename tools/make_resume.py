@@ -36,7 +36,7 @@ CONTACT = [
 # Acronyms are spelled out the first time. Keep it that way.
 RESUME = [
     ("Education", [
-        ("St. Ambrose University", "August 2026 – Expected May 2030",
+        ("St. Ambrose University", "August 2026 - Expected May 2030",
          "Bachelor of Science, Mechanical Engineering  |  Davenport, Iowa  |  "
          "GPA: 3.59 / 4.0",
          []),
@@ -45,39 +45,39 @@ RESUME = [
          []),
     ]),
     ("Engineering Projects", [
-        ("Four-Cylinder Engine Assembly", "September – October 2026",
+        ("Four-Cylinder Engine Assembly", "September - October 2026",
          "SolidWorks computer-aided design",
          ["Modeled the pistons, piston rings, piston pins, connecting rods, rod caps, and "
           "crankshaft.",
-          "Assembled the parts and set the mates so the crankshaft drives the pistons, then "
-          "checked for interference.",
-          "Produced dimensioned drawings with section views, an exploded view, and a motion "
-          "animation of the engine running."]),
-        ("Two-Dimensional Game Program", "April – June 2026",
+          "Put the parts together into a working assembly so the crankshaft turns and drives "
+          "the pistons, then checked that no parts ran into each other.",
+          "Made drawings with full dimensions and section views, an exploded view, and a "
+          "video of the engine running."]),
+        ("Two-Dimensional Game Program", "April - June 2026",
          "Python",
          ["Taught myself Python by writing a working program from scratch, over 1,000 lines of "
           "code.",
-          "Split the code into separate files by job — input, physics, collision, and "
-          "drawing — so each part could be tested on its own.",
+          "Split the code into separate files so each part could be tested on its own: input, "
+          "physics, collision, and drawing.",
           "Found and fixed timing and collision errors by testing repeatedly and tracing each "
           "one back through the code."]),
     ]),
     ("Work Experience", [
         ("Assistant Referee (Linesman)",
-         "August 2023 – May 2025, September 2026 – Present",
+         "August 2023 - May 2025, September 2026 - Present",
          "United States Soccer Federation (US Soccer)  |  Quad Cities, Iowa  |  "
-         "3–4 hours per week, seasonal",
+         "3 to 4 hours per week, seasonal",
          ["Run the line at youth matches as part of the officiating crew, calling offside and "
           "out of play.",
-          "Apply the rule book in real time and explain calls to coaches and spectators without "
-          "letting disputes escalate."]),
+          "Apply the rule book during live play and explain calls to coaches and parents to keep "
+          "disagreements from growing."]),
     ]),
     ("Additional Experience", [
-        ("Lived Abroad", "July 2025 – May 2026",
+        ("Lived Abroad", "July 2025 - May 2026",
          "Prague, Czech Republic",
          ["Lived on my own for a year between high school and college. Played club soccer for "
           "Admira Praha and attended Czech language school during the week."]),
-        ("Men's Soccer", "August 2026 – Present",
+        ("Men's Soccer", "August 2026 - Present",
          "St. Ambrose University  |  Davenport, Iowa",
          ["Play varsity soccer while carrying a full engineering course load."]),
     ]),
