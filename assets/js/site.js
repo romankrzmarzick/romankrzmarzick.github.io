@@ -123,7 +123,6 @@
 
   const NAV = [
     { href: "index.html", label: "Home", page: "home" },
-    { href: "about.html", label: "About", page: "about" },
     { href: "projects.html", label: "Projects", page: "projects" },
     { href: "experience.html", label: "Experience", page: "experience" },
     { href: "resume.html", label: "Resume", page: "resume" },
@@ -548,38 +547,6 @@
     }
   }
 
-  /* ------------------------------------------------------------ page: about */
-
-  function pageAbout() {
-    const a = S.about || {};
-
-    const bio = $("#bio");
-    if (bio) bio.innerHTML = (a.bio || []).map((p) => "<p>" + inline(p) + "</p>").join("");
-
-    const tl = $("#about-timeline");
-    if (tl) tl.innerHTML = (a.timeline || []).map(timelineItem).join("");
-
-    const interests = $("#interests");
-    if (interests) {
-      interests.innerHTML = (a.interests || [])
-        .map((i) => '<li class="tag">' + esc(i) + "</li>")
-        .join("");
-    }
-
-    const skills = $("#skills");
-    if (skills) {
-      skills.innerHTML = (S.skills || [])
-        .map(
-          (g) =>
-            '<article class="card"><h3>' + esc(g.group) + "</h3>" +
-            '<ul class="tags">' +
-              g.items.map((i) => '<li class="tag">' + esc(i) + "</li>").join("") +
-            "</ul></article>"
-        )
-        .join("");
-    }
-  }
-
   /* --------------------------------------------------------- page: projects */
 
   function pageProjects() {
@@ -862,7 +829,6 @@
 
   const PAGES = {
     home: pageHome,
-    about: pageAbout,
     projects: pageProjects,
     experience: pageExperience,
     resume: pageResume,

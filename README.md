@@ -24,7 +24,6 @@ Edit it, save, commit, push. Every page rebuilds itself from it.
 | --- | --- |
 | Name, tagline, email, availability pill, social links | top of `content.js` |
 | Homepage headline, intro, quick facts | `SITE.home` |
-| Bio, timeline, interests | `SITE.about` |
 | Skills | `SITE.skills` |
 | Projects | `SITE.projects` |
 | Work / athletics | `SITE.experience` |
@@ -89,7 +88,6 @@ can't stream the project videos, so they'll appear broken locally even though th
 
 ```
 index.html          Home
-about.html          Bio, timeline, skills, interests
 projects.html       Searchable, filterable projects with video / image galleries
 experience.html     Work + athletics timeline
 resume.html         Embeds the PDF

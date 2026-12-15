@@ -50,50 +50,8 @@ const SITE = {
     ],
   },
 
-  /* ---------- About page ---------- */
-  about: {
-    // Each string becomes a paragraph.
-    bio: [
-      "I'm from Bettendorf, Iowa, and I attend St. Ambrose University as a mechanical engineering major.",
-      "After graduating from Pleasant Valley in 2025, I spent a year living on my own in the Czech Republic. I played club soccer there for a team called Admira Praha and enjoyed my time seeing the city and learning about a different culture.",
-      "I got interested in a lot of things along the way: I taught myself to program by building games, and I developed a real drive to understand how the world works. Outside of all that, I love staying active and spending time outside.",
-    ],
-
-    /* Personal timeline. `current: true` highlights the dot in gold. */
-    timeline: [
-      {
-        date: "Fall 2026",
-        title: "St. Ambrose University",
-        org: "Mechanical Engineering · Davenport, IA",
-        body: "Freshman year, mechanical engineering.",
-        current: true,
-      },
-      {
-        date: "2025 - 2026",
-        title: "Year in the Czech Republic",
-        org: "Gap year",
-        body:
-          "Lived on my own for a year instead of going straight from high school to college. Played club soccer for Admira Praha, took Czech classes, and figured out what I actually wanted to do next.",
-      },
-      {
-        date: "2025",
-        title: "Graduated high school",
-        org: "Pleasant Valley High School",
-      },
-    ],
-
-    /* Shown as chips on the About page. */
-    interests: [
-      "Soccer",
-      "Weightlifting",
-      "Programming",
-      "Travel",
-      "Languages",
-    ],
-  },
-
   /* ---------- Skills ----------
-     Used on About and Resume. Groups render in order.
+     Used on the Resume page. Groups render in order.
      Only list things you'd be comfortable being asked about in an interview.  */
   skills: [
     { group: "CAD", items: ["SolidWorks"] },
