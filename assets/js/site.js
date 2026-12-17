@@ -124,7 +124,6 @@
   const NAV = [
     { href: "index.html", label: "Home", page: "home" },
     { href: "projects.html", label: "Projects", page: "projects" },
-    { href: "experience.html", label: "Experience", page: "experience" },
     { href: "resume.html", label: "Resume", page: "resume" },
   ];
 
@@ -626,65 +625,6 @@
     apply();
   }
 
-  /* ------------------------------------------------------- page: experience */
-
-  function pageExperience() {
-    const list = $("#experience-timeline");
-    if (!list) return;
-
-    const items = S.experience || [];
-    list.innerHTML = items
-      .map((x) => timelineItem({
-        date: x.date,
-        title: x.title,
-        org: x.org,
-        bullets: x.bullets,
-        current: x.current,
-      }))
-      .join("");
-
-    // Tag each rendered <li> with its kind so filtering can hide it.
-    Array.from(list.children).forEach((li, i) => {
-      li.dataset.kind = (items[i] && items[i].kind) || "Other";
-    });
-
-    const kinds = [];
-    items.forEach((x) => {
-      const k = x.kind || "Other";
-      if (kinds.indexOf(k) === -1) kinds.push(k);
-    });
-
-    const chipRow = $("#experience-filters");
-    if (!chipRow) return;
-
-    // A filter offering a single choice is just noise — hide it until there
-    // are at least two kinds of experience to switch between.
-    if (kinds.length < 2) {
-      chipRow.hidden = true;
-      return;
-    }
-
-    chipRow.innerHTML =
-      '<button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>' +
-      kinds
-        .map(
-          (k) =>
-            '<button class="chip" type="button" data-filter="' + esc(k) +
-            '" aria-pressed="false">' + esc(k) + "</button>"
-        )
-        .join("");
-
-    chipRow.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-filter]");
-      if (!btn) return;
-      const filter = btn.dataset.filter;
-      $$(".chip", chipRow).forEach((c) => c.setAttribute("aria-pressed", String(c === btn)));
-      Array.from(list.children).forEach((li) => {
-        li.hidden = filter !== "all" && li.dataset.kind !== filter;
-      });
-    });
-  }
-
   /* ----------------------------------------------------------- page: resume */
 
   function resumeHtml() {
@@ -830,7 +770,6 @@
   const PAGES = {
     home: pageHome,
     projects: pageProjects,
-    experience: pageExperience,
     resume: pageResume,
   };
 

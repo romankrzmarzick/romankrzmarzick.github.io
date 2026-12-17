@@ -96,10 +96,11 @@ const SITE = {
     },
   ],
 
-  /* ---------- Experience ---------- */
+  /* ---------- Experience ----------
+     Feeds the printable resume on resume.html. The PDF is generated
+     separately by tools/make_resume.py, so update both.                     */
   experience: [
     {
-      kind: "Work",
       date: "2023 - 2025, 2026 - Present",
       title: "Soccer Referee",
       org: "US Soccer (USSF) · Quad Cities, IA",
@@ -110,7 +111,6 @@ const SITE = {
       ],
     },
     {
-      kind: "Athletics",
       date: "Fall 2026 - Present",
       title: "Men's Soccer",
       org: "St. Ambrose University",

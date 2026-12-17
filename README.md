@@ -26,7 +26,7 @@ Edit it, save, commit, push. Every page rebuilds itself from it.
 | Homepage headline, intro, quick facts | `SITE.home` |
 | Skills | `SITE.skills` |
 | Projects | `SITE.projects` |
-| Work / athletics | `SITE.experience` |
+| Work / athletics (resume page only) | `SITE.experience` |
 | Resume page education | `SITE.resume` |
 | Resume **PDF** | `tools/make_resume.py` (see below) |
 | Colors, spacing, fonts | `assets/css/styles.css` |
@@ -89,7 +89,6 @@ can't stream the project videos, so they'll appear broken locally even though th
 ```
 index.html          Home
 projects.html       Searchable, filterable projects with video / image galleries
-experience.html     Work + athletics timeline
 resume.html         Embeds the PDF
 404.html            Not-found page
 tools/make_resume.py   Generates the resume PDF
