@@ -85,7 +85,7 @@ RESUME = [
 
 SKILLS = [
     ("Computer-aided design", "SolidWorks"),
-    ("Programming", "Python"),
+    ("Programming", "Python, MATLAB"),
 ]
 
 # ----------------------------------------------------------------- the layout
