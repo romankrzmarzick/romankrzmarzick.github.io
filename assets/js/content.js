@@ -56,6 +56,7 @@ const SITE = {
   skills: [
     { group: "CAD", items: ["SolidWorks"] },
     { group: "Programming", items: ["Python", "MATLAB"] },
+    { group: "Data", items: ["Excel"] },
   ],
 
   /* ---------- Projects ----------
@@ -66,6 +67,20 @@ const SITE = {
      in the same lightbox with prev/next. Use one or the other per card.
      Any link you omit simply doesn't render.                                 */
   projects: [
+    {
+      title: "Coffee Sales Dashboard",
+      year: "2026",
+      status: "Complete",
+      blurb:
+        "An Excel dashboard built from 1,000 rows of raw coffee shop orders. Filter by date, roast, bag size, or loyalty card and every chart updates.",
+      tags: ["Data", "Excel"],
+      tech: ["Excel", "Pivot tables", "XLOOKUP"],
+      featured: true,
+      image: "assets/media/coffee-dashboard.png",
+      links: {
+        repo: "https://github.com/romankrzmarzick/Coffee-Shop-Analysis",
+      },
+    },
     {
       title: "Engine",
       year: "2026",
@@ -125,7 +140,7 @@ const SITE = {
     // Drop a PDF at this path and the page embeds it automatically.
     // Until then the page shows a formatted HTML resume you can print to PDF.
     pdf: "assets/Roman-Krzmarzick-Resume.pdf",
-    updated: "November 2026",
+    updated: "December 2026",
     education: [
       {
         school: "St. Ambrose University",

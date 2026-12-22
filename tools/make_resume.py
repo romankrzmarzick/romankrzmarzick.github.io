@@ -44,7 +44,13 @@ RESUME = [
          "Bettendorf, Iowa  |  GPA: 3.6 / 4.0",
          []),
     ]),
-    ("Engineering Projects", [
+    ("Projects", [
+        ("Coffee Sales Dashboard", "December 2026",
+         "Microsoft Excel",
+         ["Pulled customer and product details into 1,000 order rows with XLOOKUP and "
+          "INDEX/MATCH.",
+          "Built pivot charts for sales by month, country, and top customer, filtered with "
+          "slicers and a timeline."]),
         ("Four-Cylinder Engine Assembly", "September - October 2026",
          "SolidWorks computer-aided design",
          ["Modeled the pistons, piston rings, piston pins, connecting rods, rod caps, and "
@@ -86,12 +92,13 @@ RESUME = [
 SKILLS = [
     ("Computer-aided design", "SolidWorks"),
     ("Programming", "Python, MATLAB"),
+    ("Spreadsheets", "Microsoft Excel (XLOOKUP, INDEX/MATCH, pivot tables, pivot charts, slicers)"),
 ]
 
 # ----------------------------------------------------------------- the layout
 
 W, H = letter
-M = 56                      # page margin
+M = 48                      # page margin
 INK = HexColor("#111111")   # body text
 SOFT = HexColor("#444444")  # dates and subtitles
 RULE = HexColor("#999999")  # the hairline under each heading
