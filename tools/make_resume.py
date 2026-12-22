@@ -92,7 +92,7 @@ RESUME = [
 SKILLS = [
     ("Computer-aided design", "SolidWorks"),
     ("Programming", "Python, MATLAB"),
-    ("Spreadsheets", "Microsoft Excel (XLOOKUP, INDEX/MATCH, pivot tables, pivot charts, slicers)"),
+    ("Spreadsheets", "Microsoft Excel"),
 ]
 
 # ----------------------------------------------------------------- the layout
