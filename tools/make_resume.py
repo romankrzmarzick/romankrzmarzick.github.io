@@ -59,14 +59,13 @@ RESUME = [
           "the pistons, then checked that no parts ran into each other.",
           "Made drawings with full dimensions and section views, an exploded view, and a "
           "video of the engine running."]),
-        ("Two-Dimensional Game Program", "April - June 2026",
+        ("2D Game", "April - June 2026",
          "Python",
-         ["Taught myself Python by writing a working program from scratch, over 1,000 lines of "
-          "code.",
-          "Split the code into separate files so each part could be tested on its own: input, "
-          "physics, collision, and drawing.",
-          "Found and fixed timing and collision errors by testing repeatedly and tracing each "
-          "one back through the code."]),
+         ["Taught myself Python by building a 1,000 line game from scratch.",
+          "Split the code into separate, testable modules for input, physics, collision, "
+          "and drawing.",
+          "Tracked down timing and collision bugs by isolating each one and tracing it "
+          "through the code."]),
     ]),
     ("Work Experience", [
         ("Assistant Referee (Linesman)",
