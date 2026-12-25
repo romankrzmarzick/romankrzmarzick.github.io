@@ -729,7 +729,7 @@
           '#view=FitH" title="Resume of ' + esc(S.name) + '"></iframe>';
         if (dl) {
           dl.setAttribute("href", r.pdf);
-          dl.setAttribute("download", "");
+          dl.setAttribute("download", "Roman-Krzmarzick-Resume.pdf");
         }
       })
       .catch(() => {

@@ -67,8 +67,12 @@ pip install reportlab      # once
 python tools/make_resume.py
 ```
 
-That rewrites `assets/Roman-Krzmarzick-Resume.pdf`. Commit and push it. The Resume page embeds it.
-Keep the resume and `content.js` telling the same story.
+That rewrites `assets/Roman-Krzmarzick-Resume.pdf` and stamps a short fingerprint onto the
+`pdf:` line in `content.js` (`...pdf?v=f919010b`). The stamp is what makes browsers fetch the
+new file instead of showing a cached copy of the old one, so commit `content.js` along with the
+PDF. Running the script twice without changing any text leaves the stamp alone.
+
+The Resume page embeds the PDF. Keep the resume and `content.js` telling the same story.
 
 ---
 

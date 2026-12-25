@@ -202,3 +202,26 @@ for label, value in SKILLS:
 c.save()
 print("wrote", OUT)
 print("bottom of the text sits at y =", round(y, 1), "(below 0 means it spilled to page 2)")
+
+# Stamp the new PDF's fingerprint into content.js so browsers fetch this
+# version instead of showing a cached copy of the old one.
+import hashlib
+import re
+
+# Fingerprint the text, not the PDF bytes: reportlab stamps a timestamp into
+# every file, so hashing the bytes would churn on runs that changed nothing.
+stamp = hashlib.md5(repr((NAME, CONTACT, RESUME, SKILLS)).encode("utf-8")).hexdigest()[:8]
+content = os.path.join(ROOT, "assets", "js", "content.js")
+text = open(content, encoding="utf-8").read()
+new_text, hits = re.subn(
+    r'pdf: "assets/Roman-Krzmarzick-Resume\.pdf(?:\?v=[0-9a-f]+)?"',
+    'pdf: "assets/Roman-Krzmarzick-Resume.pdf?v=' + stamp + '"',
+    text,
+)
+if hits and new_text != text:
+    open(content, "w", encoding="utf-8", newline="\n").write(new_text)
+    print("stamped content.js with ?v=" + stamp)
+elif hits:
+    print("content.js already at ?v=" + stamp)
+else:
+    print("WARNING: could not find the pdf line in content.js")
