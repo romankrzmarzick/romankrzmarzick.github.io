@@ -139,7 +139,7 @@ const SITE = {
   resume: {
     // Drop a PDF at this path and the page embeds it automatically.
     // Until then the page shows a formatted HTML resume you can print to PDF.
-    pdf: "assets/Roman-Krzmarzick-Resume.pdf?v=24e13067",
+    pdf: "assets/Roman-Krzmarzick-Resume.pdf?v=4b0e8399",
     updated: "December 2026",
     education: [
       {

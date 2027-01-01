@@ -30,6 +30,8 @@ CONTACT = [
 
 # Each section is (heading, [entries]); each entry is
 # (title, date, subtitle, [bullets]). Use None for a field you don't need.
+# Move a section by moving its tuple. ("Skills", []) is a placeholder that
+# prints the SKILLS list below, so Skills can sit anywhere in the order.
 #
 # Written for federal (USAJOBS) applications: every job carries the employer,
 # the month and year it started and ended, and the hours worked per week.
@@ -44,6 +46,7 @@ RESUME = [
          "Bettendorf, Iowa  |  GPA: 3.6 / 4.0",
          []),
     ]),
+    ("Skills", []),
     ("Projects", [
         ("Coffee Sales Dashboard", "December 2026",
          "Microsoft Excel",
@@ -77,14 +80,14 @@ RESUME = [
           "Apply the rule book during live play and explain calls to coaches and parents to keep "
           "disagreements from growing."]),
     ]),
-    ("Additional Experience", [
+    ("Extracurriculars", [
+        ("Men's Soccer", "August 2026 - Present",
+         "St. Ambrose University  |  Davenport, Iowa",
+         ["Play varsity soccer while carrying a full engineering course load."]),
         ("Lived Abroad", "July 2025 - May 2026",
          "Prague, Czech Republic",
          ["Lived on my own for a year between high school and college. Played club soccer for "
           "Admira Praha and attended Czech language school during the week."]),
-        ("Men's Soccer", "August 2026 - Present",
-         "St. Ambrose University  |  Davenport, Iowa",
-         ["Play varsity soccer while carrying a full engineering course load."]),
     ]),
 ]
 
@@ -183,21 +186,28 @@ def entry(title, date, subtitle, bullets, gap=9.5):
     y -= gap
 
 
+def skills_block(gap=13):
+    """One bold label per line with its values in a second column."""
+    global y
+    col = max(c.stringWidth(label + ":", "Helvetica-Bold", BODY) for label, _ in SKILLS) + 8
+    for label, value in SKILLS:
+        c.setFont("Helvetica-Bold", BODY)
+        c.setFillColor(INK)
+        c.drawString(M, y, label + ":")
+        c.setFont("Helvetica", BODY)
+        c.drawString(M + col, y, value)
+        y -= LEAD
+    y -= gap
+
+
 header()
 for name, entries in RESUME:
     heading(name)
+    if name == "Skills":
+        skills_block()
+        continue
     for i, (title, date, subtitle, bullets) in enumerate(entries):
         entry(title, date, subtitle, bullets, gap=9.5 if i < len(entries) - 1 else 13)
-
-heading("Skills")
-col = max(c.stringWidth(label + ":", "Helvetica-Bold", BODY) for label, _ in SKILLS) + 8
-for label, value in SKILLS:
-    c.setFont("Helvetica-Bold", BODY)
-    c.setFillColor(INK)
-    c.drawString(M, y, label + ":")
-    c.setFont("Helvetica", BODY)
-    c.drawString(M + col, y, value)
-    y -= LEAD
 
 c.save()
 print("wrote", OUT)
